@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 620">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#0869cf"/><stop offset="1" stop-color="#0bb38a"/></linearGradient></defs>
+<rect width="900" height="620" rx="42" fill="#f6fafc"/>
+<g transform="translate(95 85)">
+ <rect width="710" height="450" rx="32" fill="#062b58"/>
+ <g fill="#fff" opacity=".97">
+  <rect x="55" y="55" width="185" height="140" rx="20"/>
+  <rect x="262" y="55" width="185" height="140" rx="20"/>
+  <rect x="469" y="55" width="185" height="140" rx="20"/>
+  <rect x="55" y="220" width="185" height="140" rx="20"/>
+  <rect x="262" y="220" width="185" height="140" rx="20"/>
+  <rect x="469" y="220" width="185" height="140" rx="20"/>
+ </g>
+ <g fill="url(#g)">
+  <circle cx="148" cy="105" r="28"/><circle cx="355" cy="105" r="28"/><circle cx="562" cy="105" r="28"/>
+  <circle cx="148" cy="270" r="28"/><circle cx="355" cy="270" r="28"/><circle cx="562" cy="270" r="28"/>
+ </g>
+ <g stroke="#062b58" stroke-width="8" stroke-linecap="round">
+  <path d="M115 150h66M322 150h66M529 150h66M115 315h66M322 315h66M529 315h66"/>
+ </g>
+</g>
+</svg>
