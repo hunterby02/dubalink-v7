@@ -1,0 +1,104 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Contact DUBALINK - Free Business Audit" description="Request a free business audit or get in touch with DUBALINK about digital presence, CRM, or automation for your UAE business." canonicalURL="https://dubalink.ae/contact">
+  <section class="page-header reveal">
+    <div class="container">
+      <span class="eyebrow">Contact</span>
+      <h1 class="font-display font-bold text-3xl md:text-5xl text-slate-900 mb-4">Let's Talk About Your Business</h1>
+      <p class="text-slate-600 max-w-xl">Request a free business audit or send us a message — we reply within one business day.</p>
+    </div>
+  </section>
+
+  <section class="section" id="audit">
+    <div class="container grid-2 items-start gap-12">
+      <div class="form-shell reveal reveal-delay-1">
+        <span class="eyebrow">Free Business Audit</span>
+        <h2 class="font-display font-bold text-xl md:text-2xl text-slate-900 mb-3">Request My Free Audit</h2>
+        <p class="text-slate-600 mb-8">Get a simple review of your online presence and customer journey — no unnecessary technology, no complicated solutions.</p>
+        <form id="contact-form" novalidate>
+          <div class="form-row">
+            <div class="field">
+              <label for="business">Business name</label>
+              <input type="text" id="business" name="business" required autocomplete="organization" placeholder="Your business name">
+            </div>
+            <div class="field">
+              <label for="name">Your name</label>
+              <input type="text" id="name" name="name" required autocomplete="name" placeholder="Your name">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="field">
+              <label for="phone">Phone / WhatsApp</label>
+              <input type="tel" id="phone" name="phone" required autocomplete="tel" placeholder="+971 XX XXX XXXX">
+            </div>
+            <div class="field">
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email" required autocomplete="email" placeholder="you@business.com">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="field">
+              <label for="website">Website (if any)</label>
+              <input type="text" id="website" name="website" placeholder="www.yourbusiness.com" autocomplete="url">
+            </div>
+            <div class="field">
+              <label for="service">Service of interest</label>
+              <select id="service" name="service">
+                <option value="">Select a service</option>
+                <option value="digital-presence">Digital Presence</option>
+                <option value="social-media">Social Media &amp; Content</option>
+                <option value="enquiry-management">Enquiry Management</option>
+                <option value="crm">CRM Setup &amp; Support</option>
+                <option value="automation">Business Automation</option>
+                <option value="google-business">Google Business Growth</option>
+                <option value="not-sure">Not sure yet</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="message">What do you need help with?</label>
+            <textarea id="message" name="message" required placeholder="Tell us a bit about your business and where things feel stuck..." rows="4"></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">Request My Free Audit <span class="btn-arrow">→</span></button>
+          <p class="form-note">We'll never share your details. Expect a reply within one business day.</p>
+          <div class="form-success" id="form-success">✓ Thanks — your request is in. We'll be in touch shortly.</div>
+        </form>
+      </div>
+
+      <div>
+        <div class="contact-info-card reveal reveal-delay-2">
+          <h3 class="font-display font-bold text-xl text-slate-900 mb-6">Reach us directly</h3>
+          <ul class="contact-info-list">
+            <li>
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-1-.3-.1-.5-.1-.7.1s-.7 1-.9 1.2-.4.2-.7.1a8.3 8.3 0 0 1-2.4-1.5 9 9 0 0 1-1.7-2.1c-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5s0-.4 0-.5c0-.1-.7-1.7-1-2.3s-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4A2.6 2.6 0 0 0 6 8.8c0 1.4 1 2.8 1.2 3s2 3 4.8 4.1c2.8 1.2 2.8.8 3.3.7a2.8 2.8 0 0 0 1.8-1.3c.2-.4.2-.8.1-.9s-.4-.2-.7-.4z"/><path d="M12 2a10 10 0 0 0-8.5 15.2L2 22l4.9-1.5A10 10 0 1 0 12 2zm0 18.3a8.2 8.2 0 0 1-4.3-1.2l-.3-.2-3 .9.9-2.9-.2-.3A8.3 8.3 0 1 1 12 20.3z"/></svg>
+              <div><strong>WhatsApp</strong><a href="https://wa.me/971562232910" target="_blank" rel="noopener">+971 56 223 2910</a></div>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+              <div><strong>Email</strong><a href="mailto:info@dubalink.ae">info@dubalink.ae</a></div>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 10c0 6-9 12-9 12s-9-6-9-12a9 9 0 1 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              <div><strong>Location</strong><span>United Arab Emirates</span></div>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+              <div><strong>Hours</strong><span>Sun–Thu, 9:00–18:00 GST</span></div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="map-frame reveal reveal-delay-3">
+          <iframe
+            title="DUBALINK service area"
+            src="https://www.google.com/maps?q=United%20Arab%20Emirates&output=embed"
+            width="100%" height="240" style="border:0; display:block;"
+            loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

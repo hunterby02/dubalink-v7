@@ -1,0 +1,17 @@
+document.addEventListener('DOMContentLoaded',()=>{
+ const header=document.querySelector('.site-header'), toggle=document.querySelector('.nav-toggle');
+ if(header){const on=()=>header.classList.toggle('scrolled',window.scrollY>8); on(); window.addEventListener('scroll',on,{passive:true});}
+ if(toggle&&header){
+  const closeMenu=()=>{header.classList.remove('menu-open');toggle.setAttribute('aria-expanded','false');document.body.classList.remove('menu-lock');};
+  toggle.addEventListener('click',()=>{const open=!header.classList.contains('menu-open');header.classList.toggle('menu-open',open);toggle.setAttribute('aria-expanded',open?'true':'false');document.body.classList.toggle('menu-lock',open);});
+  document.querySelectorAll('.nav-links a').forEach(a=>a.addEventListener('click',closeMenu));
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&header.classList.contains('menu-open'))closeMenu();});
+  document.addEventListener('click',e=>{if(!header.classList.contains('menu-open'))return;if(!e.target.closest('.nav'))closeMenu();});
+ }
+ const here=(location.pathname.split('/').pop()||'index.html'); document.querySelectorAll('.nav-links a[data-page]').forEach(a=>{if(a.dataset.page===here)a.classList.add('active');});
+ document.querySelectorAll('.faq-item').forEach(item=>{const q=item.querySelector('.faq-q'),a=item.querySelector('.faq-a');if(!q||!a)return;q.addEventListener('click',()=>{const open=item.classList.toggle('open');a.style.maxHeight=open?a.scrollHeight+'px':'';});});
+ document.querySelectorAll('.interactive-card,.process-card').forEach(card=>{card.addEventListener('click',e=>{if(window.matchMedia('(hover: none)').matches) card.classList.toggle('is-active');});card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();card.classList.toggle('is-active');}});});
+ const tabs=document.querySelectorAll('.topic-tab'), cards=document.querySelectorAll('.insight-card'), count=document.getElementById('insight-count'), empty=document.getElementById('insight-empty');
+ tabs.forEach(tab=>tab.addEventListener('click',()=>{tabs.forEach(t=>t.classList.remove('active'));tab.classList.add('active');const filter=tab.dataset.filter;let shown=0;cards.forEach(card=>{const show=filter==='all'||card.dataset.category===filter;card.hidden=!show;if(show)shown++;});if(count)count.textContent=shown+' '+(shown===1?'guide':'guides');if(empty)empty.hidden=shown!==0;}));
+ document.querySelectorAll('form[data-form]').forEach(form=>form.addEventListener('submit',e=>{e.preventDefault();const data=new FormData(form);const name=data.get('name')||'';const business=data.get('business')||'';const service=data.get('service')||'';const message=data.get('message')||'';const phone=data.get('phone')||'';const text=`Hi DUBALINK, I would like a free business audit.%0A%0AName: ${encodeURIComponent(name)}%0ABusiness: ${encodeURIComponent(business)}%0APhone: ${encodeURIComponent(phone)}%0AService: ${encodeURIComponent(service)}%0ANeeds: ${encodeURIComponent(message)}`;window.open('https://wa.me/971562232910?text='+text,'_blank','noopener');const ok=form.querySelector('.form-success');if(ok){ok.textContent='Your WhatsApp message is ready. Please send it to complete your enquiry.';ok.classList.add('show');}}));
+});

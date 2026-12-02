@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 620">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#0bb38a"/><stop offset="1" stop-color="#0869cf"/></linearGradient></defs>
+<rect width="900" height="620" rx="42" fill="#f5f9fc"/>
+<path d="M120 310H780" stroke="#d8e5ef" stroke-width="18" stroke-linecap="round"/>
+<g>
+ <circle cx="140" cy="310" r="70" fill="#062b58"/><circle cx="330" cy="310" r="70" fill="#0869cf"/>
+ <circle cx="520" cy="310" r="70" fill="#0bb38a"/><circle cx="710" cy="310" r="70" fill="#062b58"/>
+ <g fill="white" font-family="Arial" font-size="28" text-anchor="middle" font-weight="700">
+  <text x="140" y="320">1</text><text x="330" y="320">2</text><text x="520" y="320">3</text><text x="710" y="320">4</text>
+ </g>
+</g>
+<g fill="#062b58" font-family="Arial" font-size="24" text-anchor="middle" font-weight="700">
+ <text x="140" y="430">Understand</text><text x="330" y="430">Plan</text><text x="520" y="430">Improve</text><text x="710" y="430">Grow</text>
+</g>
+<path d="M170 310h90M360 310h90M550 310h90" stroke="url(#g)" stroke-width="10" stroke-linecap="round"/>
+</svg>
