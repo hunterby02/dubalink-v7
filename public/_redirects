@@ -1,0 +1,17 @@
+# Cloudflare Pages Redirects
+
+# Remove trailing slashes (SEO canonicalization)
+/* /:splat 301
+
+# Legacy URL redirects (if any old URLs exist)
+/services  /services/  301
+/industries  /industries/  301
+/insights  /insights/  301
+
+# WWW to non-WWW (handled by Cloudflare, but included for completeness)
+https://www.dubalink.ae/*  https://dubalink.ae/:splat  301
+
+# HTTP to HTTPS (handled by Cloudflare automatically)
+
+# Blog post slug redirects (if any legacy slugs)
+/blog/*  /:splat  301

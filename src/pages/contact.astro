@@ -1,8 +1,18 @@
 ---
-import BaseLayout from '@/layouts/BaseLayout.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { generateContactPageSchema } from '../utils/schema';
+import company from '../data/company.json';
+
+const schema = generateContactPageSchema();
 ---
 
-<BaseLayout title="Contact DUBALINK - Free Business Audit" description="Request a free business audit or get in touch with DUBALINK about digital presence, CRM, or automation for your UAE business." canonicalURL="https://dubalink.ae/contact">
+<BaseLayout
+  title="Contact DUBALINK - Free Business Audit"
+  description="Request a free business audit or get in touch with DUBALINK about digital presence, CRM, or automation for your UAE business."
+  canonicalURL="https://dubalink.ae/contact"
+  ogImage="/assets/og-contact.png"
+>
+  <script type="application/ld+json" set:html={JSON.stringify(schema)} />
   <section class="page-header">
     <div class="container stagger-children">
       <span class="eyebrow hero-title">Contact</span>

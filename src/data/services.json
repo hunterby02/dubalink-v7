@@ -1,0 +1,336 @@
+{
+  "digital-presence": {
+    "id": "digital-presence",
+    "name": "Digital Presence Setup",
+    "tagline": "Establish your essential digital profiles so customers can find and contact you.",
+    "price": "AED 399–699 one-time",
+    "pricingType": "one-time",
+    "description": "We set up or improve your Google Business Profile, Facebook Business Page, and Instagram Professional Account — organizing your business name, category, description, contact details, address, opening hours, and service descriptions so customers can find you online.",
+    "problem": "Your business is difficult to find or key information is incomplete online.",
+    "solution": "A complete digital presence with verified business profiles across the platforms your customers actually use.",
+    "deliverables": [
+      "Google Business Profile setup or optimisation",
+      "Facebook Business Page creation",
+      "Instagram Professional Account setup",
+      "Business information consistency across profiles",
+      "Profile and cover graphics consistent with your brand",
+      "Service descriptions and contact links",
+      "Opening hours and service area configuration"
+    ],
+    "exclusions": [
+      "Platform verification approval",
+      "Paid verification",
+      "Professional photography",
+      "Review generation",
+      "Ranking guarantees",
+      "Advertising spend",
+      "Ongoing posting unless separately agreed"
+    ],
+    "faqs": [
+      {
+        "q": "How long does Digital Presence Setup take?",
+        "a": "Typically 3–5 business days, depending on platform verification timelines."
+      },
+      {
+        "q": "Will I own all my profiles?",
+        "a": "Yes. Account ownership remains with you; DUBALINK receives only the access needed for setup."
+      },
+      {
+        "q": "Do you guarantee Google ranking?",
+        "a": "No. We optimise your profile for local search, but ranking depends on competition, reviews, and platform algorithms."
+      }
+    ],
+    "targetSegments": [
+      "Restaurants, cafés and hospitality",
+      "Automotive workshops and garages",
+      "Salons, spas and personal-care",
+      "Real estate agencies",
+      "Trading, maintenance and cleaning companies",
+      "Professional services"
+    ]
+  },
+  "social-media": {
+    "id": "social-media",
+    "name": "Social Media & Profile Management",
+    "tagline": "Consistent, professional content that keeps your audience engaged.",
+    "price": "AED 499–1,499/month",
+    "pricingType": "monthly",
+    "description": "Monthly content planning, branded graphics, captions, and publishing on agreed platforms. We maintain your social presence so you can focus on running your business.",
+    "problem": "Profiles exist but content is inconsistent or inactive.",
+    "solution": "A managed social presence with a content calendar, branded posts, and monthly activity reports.",
+    "deliverables": [
+      "Monthly content planning and posting calendar",
+      "Branded static graphics and promotional designs",
+      "Captions, calls to action and relevant hashtags",
+      "Publishing on agreed platforms",
+      "Google Business Profile updates",
+      "Basic monitoring of customer interactions",
+      "Monthly activity summary"
+    ],
+    "exclusions": [
+      "Photo/video shoots",
+      "Advanced video production",
+      "Influencer fees",
+      "Advertising budget",
+      "Extensive inbox management",
+      "Unlimited revisions unless priced"
+    ],
+    "faqs": [
+      {
+        "q": "How many posts per month?",
+        "a": "Three plans available: Starter (8 posts/month, AED 499), Growth (12 posts/month, AED 799), Enhanced (16 posts/month, AED 1,499)."
+      },
+      {
+        "q": "Do you manage ad spend?",
+        "a": "No. Advertising budget is paid separately by you. We focus on organic content and profile management."
+      }
+    ],
+    "targetSegments": [
+      "Restaurants, cafés and hospitality",
+      "Salons, spas and personal-care",
+      "Real estate agencies",
+      "Trading and retail businesses",
+      "Professional services"
+    ]
+  },
+  "website-development": {
+    "id": "website-development",
+    "name": "Website Design & Development",
+    "tagline": "A clear online destination that explains your services and wins customers.",
+    "price": "AED 799–3,999+ per project",
+    "pricingType": "project",
+    "description": "Business website or landing page design and development. Mobile-responsive layout with Home, About, Services and Contact pages. WhatsApp contact buttons, enquiry forms, map links, and basic on-page SEO setup.",
+    "problem": "Customers cannot easily understand your services or enquire online.",
+    "solution": "A professional, mobile-first website that converts visitors into enquiries.",
+    "deliverables": [
+      "Business website or landing page design",
+      "Mobile-responsive layout and navigation",
+      "Agreed pages (Home, About, Services, Contact)",
+      "Business information and service descriptions",
+      "WhatsApp contact buttons and enquiry forms",
+      "Map links and social links",
+      "Basic on-page SEO setup"
+    ],
+    "exclusions": [
+      "Domain registration",
+      "Hosting",
+      "Premium themes",
+      "Paid plugins",
+      "Third-party subscriptions",
+      "Copywriting",
+      "Translation",
+      "Photography",
+      "Advanced integrations",
+      "Ongoing maintenance"
+    ],
+    "faqs": [
+      {
+        "q": "How long does a website take?",
+        "a": "Typically 10–15 business days depending on page count and content readiness."
+      },
+      {
+        "q": "Can I update the website myself?",
+        "a": "Yes. We hand over access and provide basic guidance so you can make simple updates."
+      }
+    ],
+    "targetSegments": [
+      "Restaurants, cafés and hospitality",
+      "Automotive workshops and garages",
+      "Salons, spas and personal-care",
+      "Real estate agencies",
+      "Trading, maintenance and cleaning companies",
+      "Professional services"
+    ]
+  },
+  "crm-automation": {
+    "id": "crm-automation",
+    "name": "CRM, Lead Management & Automation",
+    "tagline": "Never lose an enquiry. Track every lead and follow up consistently.",
+    "price": "AED 499–2,499+",
+    "pricingType": "project",
+    "description": "A simple lead database or CRM pipeline with stages (New, Contacted, Interested, Quotation Sent, Won, Lost, Follow-up). WhatsApp Business configuration, task reminders, and basic dashboards.",
+    "problem": "Enquiries are lost or follow-ups are inconsistent.",
+    "solution": "An organized enquiry system that tracks every lead from first contact to close.",
+    "deliverables": [
+      "Simple lead database or CRM pipeline setup",
+      "Lead stages configuration",
+      "Customer details, source, and service interest fields",
+      "Task reminders and follow-up workflows",
+      "Sales and enquiry dashboards",
+      "WhatsApp Business profile, labels, quick replies",
+      "Basic user guidance and handover documentation"
+    ],
+    "exclusions": [
+      "CRM subscriptions",
+      "WhatsApp Business Platform fees",
+      "Messaging-provider charges",
+      "API usage",
+      "Third-party software"
+    ],
+    "faqs": [
+      {
+        "q": "Which CRM platform do you use?",
+        "a": "We recommend platforms based on your needs and budget. Subscription costs are separate."
+      },
+      {
+        "q": "Will I get training?",
+        "a": "Yes. We provide basic user guidance and handover documentation."
+      }
+    ],
+    "targetSegments": [
+      "Automotive workshops and garages",
+      "Real estate agencies",
+      "Trading, maintenance and cleaning companies",
+      "Professional services"
+    ]
+  },
+  "digital-growth": {
+    "id": "digital-growth",
+    "name": "Digital Growth & Business Solutions",
+    "tagline": "Structured campaigns and lead handling that improve customer acquisition.",
+    "price": "AED 799–4,999+",
+    "pricingType": "project",
+    "description": "Meta advertising campaign planning and management, landing pages, lead capture, CRM routing, basic email marketing, and reputation improvement recommendations.",
+    "problem": "You want structured paid campaigns and professional lead handling.",
+    "solution": "A full digital growth workflow combining campaigns, landing pages, and lead routing.",
+    "deliverables": [
+      "Meta advertising campaign planning and management",
+      "Campaign setup, audience and creative testing",
+      "Landing pages or enquiry forms",
+      "Lead capture and routing into CRM or tracking sheet",
+      "Basic email marketing setup or campaign support",
+      "Online reputation and profile improvement recommendations",
+      "Simple reporting dashboards"
+    ],
+    "exclusions": [
+      "Advertising spend (paid separately by client)",
+      "Media budgets",
+      "Platform fees",
+      "Extra creative production",
+      "External software costs"
+    ],
+    "faqs": [
+      {
+        "q": "Who pays for ad spend?",
+        "a": "You pay advertising spend directly to the platform. We manage the campaigns."
+      },
+      {
+        "q": "Do you guarantee results?",
+        "a": "No. Results depend on competition, budget, offer, and market conditions."
+      }
+    ],
+    "targetSegments": [
+      "Real estate agencies",
+      "Professional services",
+      "Trading and retail businesses",
+      "Restaurants and hospitality"
+    ]
+  },
+  "branding": {
+    "id": "branding",
+    "name": "Branding & Creative Design",
+    "tagline": "Consistent visual presentation across all your digital materials.",
+    "price": "Quoted per scope",
+    "pricingType": "scope",
+    "description": "Basic logo concepts or refinements, social media profile and cover graphics, promotional banners, branded post templates, and simple visual guidelines.",
+    "problem": "Brand visuals are inconsistent across platforms.",
+    "solution": "A cohesive visual identity applied across your digital presence.",
+    "deliverables": [
+      "Basic logo concepts or refinements",
+      "Social media profile and cover graphics",
+      "Promotional banners and campaign creatives",
+      "Branded post templates",
+      "Simple visual guidelines",
+      "Consistent use of approved colors and typography"
+    ],
+    "exclusions": [
+      "Number of concepts, file formats, source files and revision rounds must be agreed separately"
+    ],
+    "faqs": [
+      {
+        "q": "Can branding be combined with other services?",
+        "a": "Yes. Branding is often included in Digital Presence Setup or Social Media Management, or quoted separately."
+      }
+    ],
+    "targetSegments": [
+      "Restaurants, cafés and hospitality",
+      "Salons, spas and personal-care",
+      "Real estate agencies",
+      "Professional services"
+    ]
+  },
+  "whatsapp-business": {
+    "id": "whatsapp-business",
+    "name": "WhatsApp Business Setup & Enquiry Flow",
+    "tagline": "Make it easy for customers to message you — and organize every enquiry.",
+    "price": "Quoted per scope",
+    "pricingType": "scope",
+    "description": "WhatsApp Business profile setup with approved business information, greeting and away messages, quick replies for common questions, chat labels, and click-to-chat links on your digital assets.",
+    "problem": "Customer messaging is disorganized.",
+    "solution": "A professional WhatsApp presence that captures enquiries and routes them efficiently.",
+    "deliverables": [
+      "WhatsApp Business profile setup",
+      "Greeting and away messages",
+      "Quick replies for common questions",
+      "Chat labels and enquiry-handling process",
+      "Click-to-chat links and buttons",
+      "Multi-agent inbox assessment (separately scoped)"
+    ],
+    "exclusions": [
+      "WhatsApp Business Platform/API fees",
+      "Multi-agent functionality",
+      "Message templates",
+      "Provider fees and approvals"
+    ],
+    "faqs": [
+      {
+        "q": "WhatsApp Business App vs Platform?",
+        "a": "The App is for small businesses (free). The Platform/API is for larger teams with multi-agent inboxes (fees apply). We assess which fits your needs."
+      }
+    ],
+    "targetSegments": [
+      "Restaurants, cafés and hospitality",
+      "Automotive workshops and garages",
+      "Salons, spas and personal-care",
+      "Trading, maintenance and cleaning companies",
+      "Professional services"
+    ]
+  },
+  "google-business": {
+    "id": "google-business",
+    "name": "Google Business Growth",
+    "tagline": "Get found on Google Search and Maps — optimised for local discovery.",
+    "price": "Included in Digital Presence Setup",
+    "pricingType": "included",
+    "description": "Profile optimisation, review management, regular posts and updates, and local SEO enhancement so your business appears when customers search nearby.",
+    "problem": "Your business isn't showing up on Google Maps or local search.",
+    "solution": "A fully optimised Google Business Profile that drives local customers to your door.",
+    "deliverables": [
+      "Profile optimisation",
+      "Review management",
+      "Regular posts and updates",
+      "Local SEO enhancement",
+      "Business information accuracy"
+    ],
+    "exclusions": [
+      "Platform verification approval",
+      "Paid verification",
+      "Review generation",
+      "Ranking guarantees"
+    ],
+    "faqs": [
+      {
+        "q": "Is this separate from Digital Presence Setup?",
+        "a": "Google Business Growth is included within Digital Presence Setup. It can also be scoped separately if needed."
+      }
+    ],
+    "targetSegments": [
+      "Restaurants, cafés and hospitality",
+      "Automotive workshops and garages",
+      "Salons, spas and personal-care",
+      "Real estate agencies",
+      "Trading, maintenance and cleaning companies",
+      "Professional services"
+    ]
+  }
+}

@@ -1,81 +1,143 @@
 ---
-import BaseLayout from '@/layouts/BaseLayout.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { generateLocalBusinessSchema } from '../utils/schema';
+import company from '../data/company.json';
+
+const schema = generateLocalBusinessSchema();
+
+const industries = [
+  {
+    slug: 'hospitality',
+    name: 'Hospitality',
+    description: 'Restaurants, cafés, hotels and food-service businesses needing better online visibility, review management, and customer communication.',
+    services: ['Digital Presence Setup', 'Social Media & Profile Management', 'Google Business Growth', 'WhatsApp Business Setup', 'Digital Growth & Business Solutions'],
+    icon: '☕',
+    problems: ['Invisible on Google Maps & local search', 'Reviews scattered or unmanaged', 'WhatsApp messaging disorganised', 'No consistent social media presence'],
+    outcomes: ['Found by nearby diners on Google Maps', 'Reviews monitored and responded to', 'WhatsApp handles reservations and orders', 'Regular posts showcase menu and atmosphere'],
+  },
+  {
+    slug: 'automotive',
+    name: 'Automotive',
+    description: 'Workshops, garages, and vehicle-service providers wanting to capture more local enquiries and manage customer follow-up systematically.',
+    services: ['Digital Presence Setup', 'Google Business Growth', 'CRM, Lead Management & Automation', 'WhatsApp Business Setup', 'Website Design & Development'],
+    icon: '🔧',
+    problems: ['Lost walk-in and phone enquiries', 'No system for service reminders', 'Google profile incomplete or unclaimed', 'Customers can\'t book or enquire easily'],
+    outcomes: ['Every enquiry tracked from first contact', 'Automated service reminders sent', 'Google profile drives local traffic', 'Website and WhatsApp capture leads 24/7'],
+  },
+  {
+    slug: 'personal-care',
+    name: 'Personal Care',
+    description: 'Salons, spas, and wellness businesses needing appointment-friendly communication, review management, and consistent social presence.',
+    services: ['Digital Presence Setup', 'Social Media & Profile Management', 'Google Business Growth', 'WhatsApp Business Setup', 'CRM, Lead Management & Automation'],
+    icon: '💇',
+    problems: ['Missed appointment enquiries on WhatsApp', 'No review response strategy', 'Social media posting inconsistent', 'Customer history not tracked'],
+    outcomes: ['WhatsApp quick replies for bookings', 'Reviews managed professionally', 'Content calendar with before/after posts', 'Client preferences and history in CRM'],
+  },
+  {
+    slug: 'real-estate',
+    name: 'Real Estate',
+    description: 'Agencies and property services requiring professional listings presentation, lead capture, and systematic follow-up for buyers and tenants.',
+    services: ['Website Design & Development', 'CRM, Lead Management & Automation', 'Digital Growth & Business Solutions', 'Social Media & Profile Management', 'Google Business Growth'],
+    icon: '🏠',
+    problems: ['Listings not presented professionally', 'Lead follow-up is manual and slow', 'No dedicated landing pages for campaigns', 'Agent profiles inconsistent online'],
+    outcomes: ['Website showcases listings beautifully', 'CRM tracks every buyer/tenant enquiry', 'Campaign landing pages convert traffic', 'Agent profiles build trust and authority'],
+  },
+  {
+    slug: 'local-services',
+    name: 'Local Services',
+    description: 'Trading, maintenance, cleaning, and home-service companies needing local discovery, enquiry organisation, and reputation building.',
+    services: ['Digital Presence Setup', 'Google Business Growth', 'CRM, Lead Management & Automation', 'WhatsApp Business Setup', 'Website Design & Development'],
+    icon: '🛠️',
+    problems: ['Not found when customers search locally', 'Enquiries lost across phone/WhatsApp/email', 'No portfolio or past work shown', 'Follow-up depends on memory'],
+    outcomes: ['Top of Google Maps for service area', 'Unified enquiry inbox with tracking', 'Website shows work portfolio and reviews', 'Automated follow-up on every quote'],
+  },
+  {
+    slug: 'professional',
+    name: 'Professional Services',
+    description: 'Consultants, small firms, and B2B service providers needing credibility online, structured lead handling, and content that demonstrates expertise.',
+    services: ['Website Design & Development', 'Branding & Creative Design', 'CRM, Lead Management & Automation', 'Social Media & Profile Management', 'Digital Growth & Business Solutions'],
+    icon: '💼',
+    problems: ['Website looks outdated or generic', 'No system for enquiry qualification', 'LinkedIn/social presence inactive', 'Proposals and follow-up are manual'],
+    outcomes: ['Professional site builds credibility', 'CRM qualifies and routes enquiries', 'Content demonstrates expertise regularly', 'Automated proposal follow-up sequence'],
+  },
+];
 ---
 
-<BaseLayout title="Who We Help - DUBALINK Digital Growth for UAE Businesses" description="Practical digital growth and business solutions for travel, real estate, car rental, local services, professional services, and other UAE SMEs." canonicalURL="https://dubalink.ae/industries">
+<BaseLayout
+  title="Industries We Serve | DUBALINK"
+  description="DUBALINK works with UAE SMEs across hospitality, automotive, personal care, real estate, local services, and professional sectors. Industry-specific digital solutions."
+  canonicalURL="https://dubalink.ae/industries"
+  ogImage="/assets/og-industries.png"
+>
+  <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+
   <section class="page-header">
-    <div class="container stagger-children">
-      <span class="eyebrow hero-title">Who We Help</span>
-      <h1 class="font-display font-bold text-3xl md:text-5xl text-slate-900 mb-4 hero-title">Solutions for Businesses That Want to Grow</h1>
-      <p class="text-slate-600 max-w-xl hero-subtitle">We start with the business problem, then shape the digital solution around the way your team actually works.</p>
+    <div class="container">
+      <div class="stagger-children max-w-3xl">
+        <span class="eyebrow hero-title">Industries</span>
+        <h1 class="text-4xl md:text-6xl lg:text-7xl font-display font-bold text-slate-900 mt-2 mb-6 leading-tight hero-title">Solutions Tailored for Your Industry</h1>
+        <p class="text-lg md:text-xl text-slate-600 max-w-2xl hero-subtitle">We understand the unique challenges of UAE businesses in each sector. Our services are adapted to how your customers find, evaluate, and choose you.</p>
+      </div>
     </div>
   </section>
 
   <section class="section">
     <div class="container">
-      <div class="grid-3 stagger-children">
-        <article class="why-card interactive-card reveal-up">
-          <div class="icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="M3.27 6.96L12 12.01l8.73-5.05M12 22.08V12"/></svg>
+      <div class="grid-2 items-center stagger-children gap-16">
+        <div class="reveal-up">
+          <span class="eyebrow">Our Approach</span>
+          <h2 class="font-display font-bold text-3xl md:text-4xl text-slate-900 mb-6">Industry Context Matters</h2>
+          <p class="text-slate-600 mb-8 leading-relaxed">A restaurant needs review management and Google Maps visibility. A real estate agency needs listing presentation and lead capture. A workshop needs service reminders and WhatsApp enquiry handling.</p>
+          <p class="text-slate-600 mb-8 leading-relaxed">We don't sell the same package to everyone. We start with a free audit of your current digital presence, then recommend the services that actually move the needle for your industry and business stage.</p>
+          <a href="/contact#audit" class="btn btn-primary">Get Free Industry Audit <span class="btn-arrow">→</span></a>
+        </div>
+        <div class="reveal-up reveal-delay-1">
+          <div class="aspect-video rounded-2xl bg-gradient-to-br from-navy/10 to-teal/10 border border-slate-100 flex items-center justify-center">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="w-32 h-32 text-navy/30" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
           </div>
-          <h3>Travel &amp; Tourism</h3>
-          <p>Improve enquiries, customer follow-up and online visibility.</p>
-        </article>
-
-        <article class="why-card interactive-card reveal-up">
-          <div class="icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
-          </div>
-          <h3>Real Estate</h3>
-          <p>Create clearer lead handling and faster customer response.</p>
-        </article>
-
-        <article class="why-card interactive-card reveal-up">
-          <div class="icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 13.5 10c-1.8 0-3.5.4-5 1.1V10a2 2 0 0 0-4 0v3a1 1 0 0 0 1 1h3"/></svg>
-          </div>
-          <h3>Car Rental</h3>
-          <p>Make enquiries, bookings and customer communication easier to manage.</p>
-        </article>
-
-        <article class="why-card interactive-card reveal-up">
-          <div class="icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
-          </div>
-          <h3>Local Services</h3>
-          <p>Help customers find you and make it easier to enquire.</p>
-        </article>
-
-        <article class="why-card interactive-card reveal-up">
-          <div class="icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
-          </div>
-          <h3>Professional Services</h3>
-          <p>Present your expertise clearly and build a more organised enquiry journey.</p>
-        </article>
-
-        <article class="why-card interactive-card reveal-up">
-          <div class="icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z"/></svg>
-          </div>
-          <h3>UAE SMEs</h3>
-          <p>Build a practical digital foundation that can grow with the business.</p>
-        </article>
+        </div>
       </div>
     </div>
   </section>
 
-  <section class="section-tight">
+  <section class="section-tint section">
     <div class="container">
-      <div class="cta-banner stagger-children">
-        <div class="reveal-up">
-          <span class="eyebrow text-indigo-400 text-sm font-medium uppercase tracking-wider">Your Business Is Different</span>
-          <h2 class="font-display font-bold text-3xl md:text-4xl text-white mt-2 mb-3">We Don't Force Every Business Into the Same Setup</h2>
-          <p class="text-slate-300">Start with one real problem. Expand the system only when it creates genuine value.</p>
-        </div>
-        <div class="cta-actions reveal-up">
-          <a href="/contact#audit" class="btn btn-primary magnetic">Discuss Your Business <span class="btn-arrow">→</span></a>
-        </div>
+      <div class="section-head center text-center mb-16 stagger-children">
+        <span class="eyebrow">Explore Your Industry</span>
+        <h2 class="font-display font-bold text-3xl md:text-4xl text-slate-900">Industry-Specific Solutions</h2>
+        <p class="text-slate-600 mt-4 max-w-2xl mx-auto">Click any industry to see the problems we solve, the services we recommend, and the outcomes you can expect.</p>
+      </div>
+      <div class="grid-3 stagger-children">
+        {industries.map((industry, i) => (
+          <a href={`/industries/${industry.slug}`} class="industry-card reveal-up reveal-delay-{i+1} group">
+            <div class="industry-icon">{industry.icon}</div>
+            <h3>{industry.name}</h3>
+            <p class="text-slate-600 mb-6">{industry.description}</p>
+            <ul class="space-y-2 text-sm text-slate-500 mb-6">
+              {industry.services.slice(0, 3).map(s => (
+                <li class="flex items-start gap-2">
+                  <span class="w-1.5 h-1.5 rounded-full bg-teal flex-shrink-0 mt-2"></span>
+                  {s}
+                </li>
+              ))}
+              {industry.services.length > 3 && <li class="text-teal font-medium">+{industry.services.length - 3} more</li>}
+            </ul>
+            <span class="inline-flex items-center gap-1 text-teal font-medium group-hover:gap-2 transition-gap">View details <span class="btn-arrow">→</span></span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head center text-center mb-16 stagger-children">
+        <span class="eyebrow">Don't See Your Industry?</span>
+        <h2 class="font-display font-bold text-3xl md:text-4xl text-slate-900">We Work With All UAE SMEs</h2>
+      </div>
+      <div class="text-center stagger-children">
+        <p class="text-slate-600 max-w-2xl mx-auto mb-8">The industries above are our most common clients, but our process works for any UAE business that wants to improve its digital presence, manage enquiries better, and grow systematically.</p>
+        <a href="/contact#audit" class="btn btn-primary text-lg px-8 py-4">Request Free Business Audit <span class="btn-arrow">→</span></a>
       </div>
     </div>
   </section>

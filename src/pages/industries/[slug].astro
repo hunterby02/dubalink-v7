@@ -1,0 +1,334 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { generateLocalBusinessSchema } from '../../utils/schema';
+import company from '../../data/company.json';
+import servicesData from '../../data/services.json';
+
+export async function getStaticPaths() {
+  const industrySlugs = ['hospitality', 'automotive', 'personal-care', 'real-estate', 'local-services', 'professional'];
+  return industrySlugs.map((slug) => ({ params: { slug } }));
+}
+
+const slug = Astro.params.slug;
+
+const industries = {
+  'hospitality': {
+    slug: 'hospitality',
+    name: 'Hospitality',
+    description: 'Restaurants, cafés, hotels and food-service businesses needing better online visibility, review management, and customer communication.',
+    services: ['digital-presence', 'social-media', 'google-business', 'whatsapp-business', 'digital-growth'],
+    icon: '☕',
+    problems: [
+      'Invisible on Google Maps & local search',
+      'Reviews scattered or unmanaged',
+      'WhatsApp messaging disorganised',
+      'No consistent social media presence',
+      'Menu and offers not visible online',
+      'Reservation and order enquiries missed'
+    ],
+    outcomes: [
+      'Found by nearby diners on Google Maps',
+      'Reviews monitored and responded to professionally',
+      'WhatsApp handles reservations and orders',
+      'Regular posts showcase menu and atmosphere',
+      'Digital presence drives foot traffic',
+      'Customer communication is organized'
+    ],
+    caseStudy: {
+      title: 'Restaurant Chain — Dubai',
+      challenge: 'Three outlets with inconsistent profiles, unclaimed Google listings, and no review process. Missing 40%+ of potential walk-in traffic.',
+      solution: 'Digital Presence Setup for all outlets, Google Business Growth with review management, WhatsApp Business for orders, Social Media Management for content.',
+      result: 'All Google profiles claimed and optimised. 200+ reviews managed in 3 months. WhatsApp handles 60% of orders. Social reach grew 3x.'
+    }
+  },
+  'automotive': {
+    slug: 'automotive',
+    name: 'Automotive',
+    description: 'Workshops, garages, and vehicle-service providers wanting to capture more local enquiries and manage customer follow-up systematically.',
+    services: ['digital-presence', 'google-business', 'crm-automation', 'whatsapp-business', 'website-development'],
+    icon: '🔧',
+    problems: [
+      'Lost walk-in and phone enquiries',
+      'No system for service reminders',
+      'Google profile incomplete or unclaimed',
+      'Customers can\'t book or enquire easily',
+      'No portfolio of past work',
+      'Follow-up depends on memory'
+    ],
+    outcomes: [
+      'Every enquiry tracked from first contact',
+      'Automated service reminders sent',
+      'Google profile drives local traffic',
+      'Website and WhatsApp capture leads 24/7',
+      'Service history builds repeat business',
+      'Quotes converted to jobs systematically'
+    ],
+    caseStudy: {
+      title: 'Auto Workshop — Sharjah',
+      challenge: 'High foot traffic but no digital presence. Enquiries lost on WhatsApp. No service reminders. Competing workshops dominated Google Maps.',
+      solution: 'Digital Presence Setup, Google Business Growth, CRM pipeline with service stages, WhatsApp Business with quick replies, simple website.',
+      result: 'Top 3 on Google Maps for key terms. 40% more enquiries captured. Service reminders drive 25% repeat rate. WhatsApp handles 70% of bookings.'
+    }
+  },
+  'personal-care': {
+    slug: 'personal-care',
+    name: 'Personal Care',
+    description: 'Salons, spas, and wellness businesses needing appointment-friendly communication, review management, and consistent social presence.',
+    services: ['digital-presence', 'social-media', 'google-business', 'whatsapp-business', 'crm-automation'],
+    icon: '💇',
+    problems: [
+      'Missed appointment enquiries on WhatsApp',
+      'No review response strategy',
+      'Social media posting inconsistent',
+      'Customer history not tracked',
+      'Before/after work not showcased',
+      'No-shows and empty slots'
+    ],
+    outcomes: [
+      'WhatsApp quick replies for bookings',
+      'Reviews managed professionally',
+      'Content calendar with before/after posts',
+      'Client preferences and history in CRM',
+      'Automated appointment reminders',
+      'Regular content builds trust and bookings'
+    ],
+    caseStudy: {
+      title: 'Salon — Abu Dhabi',
+      challenge: 'Instagram inactive. Google reviews unresponded. WhatsApp overwhelmed with booking requests. 30% no-show rate.',
+      solution: 'Social Media Management with content calendar, Google Business Growth with review responses, WhatsApp Business with booking quick replies, CRM with client history.',
+      result: 'Instagram engagement up 4x. 100+ reviews responded. No-show rate dropped to 8%. WhatsApp handles 80% of bookings. Client retention improved.'
+    }
+  },
+  'real-estate': {
+    slug: 'real-estate',
+    name: 'Real Estate',
+    description: 'Agencies and property services requiring professional listings presentation, lead capture, and systematic follow-up for buyers and tenants.',
+    services: ['website-development', 'crm-automation', 'digital-growth', 'social-media', 'google-business'],
+    icon: '🏠',
+    problems: [
+      'Listings not presented professionally',
+      'Lead follow-up is manual and slow',
+      'No dedicated landing pages for campaigns',
+      'Agent profiles inconsistent online',
+      'Enquiries from multiple channels unorganized',
+      'No system for nurture sequences'
+    ],
+    outcomes: [
+      'Website showcases listings beautifully',
+      'CRM tracks every buyer/tenant enquiry',
+      'Campaign landing pages convert traffic',
+      'Agent profiles build trust and authority',
+      'Unified enquiry inbox with tracking',
+      'Automated follow-up nurtures leads'
+    ],
+    caseStudy: {
+      title: 'Property Agency — Dubai',
+      challenge: 'Listings on generic portal only. Leads from Facebook/WhatsApp/phone unorganized. No agent branding. Slow follow-up losing hot leads.',
+      solution: 'Website with listing management, CRM pipeline for buyer/tenant stages, Meta campaigns with landing pages, Social Media for agent branding, Google Business for agency.',
+      result: 'Website generates 50% of leads directly. CRM tracks 200+ active leads. Landing pages convert at 12%. Agent profiles established. Follow-up time <1 hour.'
+    }
+  },
+  'local-services': {
+    slug: 'local-services',
+    name: 'Local Services',
+    description: 'Trading, maintenance, cleaning, and home-service companies needing local discovery, enquiry organisation, and reputation building.',
+    services: ['digital-presence', 'google-business', 'crm-automation', 'whatsapp-business', 'website-development'],
+    icon: '🛠️',
+    problems: [
+      'Not found when customers search locally',
+      'Enquiries lost across phone/WhatsApp/email',
+      'No portfolio or past work shown',
+      'Follow-up depends on memory',
+      'Quotes sent but not tracked',
+      'No system for recurring service contracts'
+    ],
+    outcomes: [
+      'Top of Google Maps for service area',
+      'Unified enquiry inbox with tracking',
+      'Website shows work portfolio and reviews',
+      'Automated follow-up on every quote',
+      'Service history enables recurring revenue',
+      'Professional presentation wins larger contracts'
+    ],
+    caseStudy: {
+      title: 'Maintenance Company — Dubai',
+      challenge: 'Word-of-mouth only. No Google presence. Quotes on paper/WhatsApp. No portfolio. Losing commercial contracts to competitors with websites.',
+      solution: 'Digital Presence Setup, Google Business Growth, Website with portfolio and services, CRM for quote tracking, WhatsApp Business for enquiries.',
+      result: 'Google Maps #1 for "maintenance Dubai". 3 commercial contracts won via website portfolio. Quote-to-close improved 35%. Enquiries up 3x.'
+    }
+  },
+  'professional': {
+    slug: 'professional',
+    name: 'Professional Services',
+    description: 'Consultants, small firms, and B2B service providers needing credibility online, structured lead handling, and content that demonstrates expertise.',
+    services: ['website-development', 'branding', 'crm-automation', 'social-media', 'digital-growth'],
+    icon: '💼',
+    problems: [
+      'Website looks outdated or generic',
+      'No system for enquiry qualification',
+      'LinkedIn/social presence inactive',
+      'Proposals and follow-up are manual',
+      'Expertise not demonstrated online',
+      'Referral-only pipeline is unpredictable'
+    ],
+    outcomes: [
+      'Professional site builds credibility',
+      'CRM qualifies and routes enquiries',
+      'Content demonstrates expertise regularly',
+      'Automated proposal follow-up sequence',
+      'LinkedIn presence generates inbound',
+      'Predictable pipeline beyond referrals'
+    ],
+    caseStudy: {
+      title: 'Consulting Firm — Abu Dhabi',
+      challenge: 'Basic website. No CRM. LinkedIn inactive. 100% referral pipeline. Slow proposal follow-up. Difficult to scale beyond founder network.',
+      solution: 'Website redesign with expertise content, CRM with qualification stages, Social Media for LinkedIn content, Branding for credibility, Digital Growth for inbound.',
+      result: 'Website conversion 8%. LinkedIn generates 30% of new enquiries. CRM tracks 50+ qualified leads. Proposal follow-up automated. Pipeline value 3x.'
+    }
+  },
+};
+
+const industry = industries[slug as keyof typeof industries];
+
+if (!industry) {
+  return Astro.redirect('/404');
+}
+
+const schema = generateLocalBusinessSchema();
+
+const serviceDetails = industry.services.map(id => servicesData[id]);
+---
+
+<BaseLayout
+  title={`${industry.name} Industry Solutions | DUBALINK`}
+  description={industry.description}
+  canonicalURL={`https://dubalink.ae/industries/${slug}`}
+  ogImage="/assets/og-industry.png"
+>
+  <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+
+  <section class="page-header">
+    <div class="container">
+      <div class="stagger-children max-w-3xl">
+        <span class="eyebrow hero-title">{industry.icon} {industry.name}</span>
+        <h1 class="text-4xl md:text-6xl lg:text-7xl font-display font-bold text-slate-900 mt-2 mb-6 leading-tight hero-title">Digital Solutions for {industry.name} Businesses</h1>
+        <p class="text-lg md:text-xl text-slate-600 max-w-2xl hero-subtitle">{industry.description}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="grid-2 items-start stagger-children gap-16">
+        <div>
+          <h2 class="font-display font-bold text-3xl md:text-4xl text-slate-900 mb-6">Common Challenges</h2>
+          <p class="text-slate-600 mb-8 leading-relaxed">We've worked with many {industry.name.toLowerCase()} businesses across the UAE. These are the problems we hear most often:</p>
+          <ul class="space-y-4">
+            {industry.problems.map((problem, i) => (
+              <li class="flex items-start gap-4 reveal-up reveal-delay-{i+1}">
+                <div class="w-10 h-10 rounded-xl bg-slate-100 text-slate-400 flex items-center justify-center flex-shrink-0">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" class="w-5 h-5" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </div>
+                <span class="text-slate-700">{problem}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div>
+          <h2 class="font-display font-bold text-3xl md:text-4xl text-slate-900 mb-6">What You Can Achieve</h2>
+          <p class="text-slate-600 mb-8 leading-relaxed">With the right digital setup, here's what {industry.name.toLowerCase()} businesses typically see:</p>
+          <ul class="space-y-4">
+            {industry.outcomes.map((outcome, i) => (
+              <li class="flex items-start gap-4 reveal-up reveal-delay-{i+1}">
+                <div class="w-10 h-10 rounded-xl bg-teal/10 text-teal flex items-center justify-center flex-shrink-0">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" class="w-5 h-5" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                </div>
+                <span class="text-slate-700">{outcome}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-tint section">
+    <div class="container">
+      <div class="section-head center text-center mb-12 stagger-children">
+        <span class="eyebrow">Recommended Services</span>
+        <h2 class="font-display font-bold text-3xl md:text-4xl text-slate-900">The Right Mix for {industry.name}</h2>
+      </div>
+      <div class="grid-3 stagger-children">
+        {serviceDetails.map((service, i) => (
+          <a href={`/services/${service.id}`} class="service-card reveal-up reveal-delay-{i+1} group">
+            <div class="icon group-hover:scale-110 transition-transform duration-300">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-full h-full" aria-hidden="true">
+                {service.id === 'digital-presence' && <><circle cx="12" cy="12" r="3"/><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/></>}
+                {service.id === 'social-media' && <><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></>}
+                {service.id === 'website-development' && <><path d="M12 2 2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></>}
+                {service.id === 'crm-automation' && <><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm6 6-7 7-3-3"/></>}
+                {service.id === 'digital-growth' && <><path d="M18 15 12 9 6 15"/><path d="M12 17V5"/></>}
+                {service.id === 'branding' && <><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></>}
+                {service.id === 'whatsapp-business' && <><path d="M17.5 14.4c-.3-.1-1.7-.8-2-1-.3-.1-.5-.1-.7.1s-.7 1-.9 1.2-.4.2-.7.1a8.3 8.3 0 0 1-2.4-1.5 9 9 0 0 1-1.7-2.1c-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5s0-.4 0-.5c0-.1-.7-1.7-1-2.3s-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4A2.6 2.6 0 0 0 6 8.8c0 1.4 1 2.8 1.2 3s2 3 4.8 4.1c2.8 1.2 2.8.8 3.3.7a2.8 2.8 0 0 0 1.8-1.3c.2-.4.2-.8.1-.9s-.4-.2-.7-.4z"/><path d="M12 2a10 10 0 0 0-8.5 15.2L2 22l4.9-1.5A10 10 0 1 0 12 2zm0 18.3a8.2 8.2 0 0 1-4.3-1.2l-.3-.2-3 .9.9-2.9-.2-.3A8.3 8.3 0 1 1 12 20.3z"/></>}
+                {service.id === 'google-business' && <><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></>}
+              </svg>
+            </div>
+            <h3>{service.name}</h3>
+            <p>{service.tagline}</p>
+            <ul>
+              {service.deliverables.slice(0, 3).map(d => (
+                <li>{d}</li>
+              ))}
+            </ul>
+            <span class="inline-flex items-center gap-1 text-teal font-medium mt-4 group-hover:gap-2 transition-gap">Learn more <span class="btn-arrow">→</span></span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head center text-center mb-12 stagger-children">
+        <span class="eyebrow">Case Study</span>
+        <h2 class="font-display font-bold text-3xl md:text-4xl text-slate-900">Real Results for {industry.name} Business</h2>
+      </div>
+      <div class="max-w-4xl mx-auto stagger-children">
+        <div class="bg-white rounded-2xl border border-slate-100 overflow-hidden p-8 md:p-12 reveal-up">
+          <h3 class="font-display font-bold text-2xl text-slate-900 mb-6">{industry.caseStudy.title}</h3>
+          <div class="grid-3 gap-8 mb-8">
+            <div>
+              <h4 class="font-semibold text-slate-900 mb-2">Challenge</h4>
+              <p class="text-slate-600">{industry.caseStudy.challenge}</p>
+            </div>
+            <div>
+              <h4 class="font-semibold text-slate-900 mb-2">Solution</h4>
+              <p class="text-slate-600">{industry.caseStudy.solution}</p>
+            </div>
+            <div>
+              <h4 class="font-semibold text-slate-900 mb-2">Result</h4>
+              <p class="text-slate-600">{industry.caseStudy.result}</p>
+            </div>
+          </div>
+          <div class="text-center">
+            <a href="/contact#audit" class="btn btn-primary">Get Your {industry.name} Audit <span class="btn-arrow">→</span></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-tint section">
+    <div class="container">
+      <div class="text-center stagger-children">
+        <span class="eyebrow">Ready to Start?</span>
+        <h2 class="font-display font-bold text-3xl md:text-4xl text-slate-900 mb-6">Begin with a Free {industry.name} Business Audit</h2>
+        <p class="text-slate-600 max-w-2xl mx-auto mb-8">We'll review your current digital presence and recommend the exact services your {industry.name.toLowerCase()} business needs.</p>
+        <div class="flex flex-wrap justify-center gap-4">
+          <a href="/contact#audit" class="btn btn-primary text-lg px-8 py-4">Request Free Audit <span class="btn-arrow">→</span></a>
+          <a href="https://wa.me/971562232910?text=Hi%20DUBALINK%2C%20I%27d%20like%20a%20free%20audit%20for%20my%20{industry.name.toLowerCase()}%20business." class="btn btn-whatsapp text-lg px-8 py-4" target="_blank" rel="noopener">Chat on WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

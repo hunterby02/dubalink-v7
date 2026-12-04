@@ -1,0 +1,32 @@
+{
+  "name": "DUBALINK - Digital Growth Partner for UAE SMEs",
+  "short_name": "DUBALINK",
+  "description": "DUBALINK helps UAE SMEs grow digitally with practical solutions for digital presence, social media, CRM, WhatsApp Business, Google Business, and more.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#002A5C",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/assets/favicon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/assets/favicon-32.png",
+      "sizes": "32x32",
+      "type": "image/png"
+    },
+    {
+      "src": "/assets/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "apple touch icon"
+    }
+  ],
+  "categories": ["business", "productivity"],
+  "lang": "en",
+  "dir": "ltr"
+}

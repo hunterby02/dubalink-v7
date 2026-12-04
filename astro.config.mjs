@@ -1,17 +1,19 @@
-// @ts-check
 import { defineConfig } from 'astro/config';
-import { resolve } from 'path';
-
 import tailwindcss from '@tailwindcss/vite';
+import sitemap from '@astrojs/sitemap';
 
-// https://astro.build/config
 export default defineConfig({
+  site: 'https://dubalink.ae',
+  integrations: [sitemap()],
   vite: {
     plugins: [tailwindcss()],
-    resolve: {
-      alias: {
-        '@': resolve('./src')
-      }
-    }
-  }
+  },
+  alias: {
+    '@': './src',
+  },
+  prefetch: true,
+  compressHTML: true,
+  build: {
+    inlineStylesheets: 'auto',
+  },
 });

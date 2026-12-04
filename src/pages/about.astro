@@ -1,31 +1,46 @@
 ---
-import BaseLayout from '@/layouts/BaseLayout.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { generateLocalBusinessSchema } from '../utils/schema';
+import company from '../data/company.json';
+
+const schema = generateLocalBusinessSchema();
 ---
 
-<BaseLayout title="About DUBALINK - Digital Growth & Business Solutions" description="DUBALINK is a UAE-based digital growth and business-solutions company helping businesses build a stronger online presence and run more organised, efficient operations." canonicalURL="https://dubalink.ae/about">
+<BaseLayout
+  title="About DUBALINK | Digital Growth Partner for UAE Businesses"
+  description="Learn about DUBALINK's mission to help UAE SMEs grow through practical digital solutions. Our story, values, and commitment to local businesses."
+  canonicalURL="https://dubalink.ae/about"
+  ogImage="/assets/og-about.png"
+>
+  <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+
   <section class="page-header">
     <div class="container">
-      <span class="eyebrow hero-title">About DUBALINK</span>
-      <h1 class="font-display font-bold text-3xl md:text-5xl text-slate-900 mb-4 hero-title">Practical Digital Solutions</h1>
-      <p class="text-slate-600 max-w-xl hero-subtitle">We believe technology should make business simpler — not more complicated.</p>
+      <div class="stagger-children max-w-3xl">
+        <span class="eyebrow hero-title">About Us</span>
+        <h1 class="text-4xl md:text-6xl lg:text-7xl font-display font-bold text-slate-900 mt-2 mb-6 leading-tight hero-title">Helping UAE Businesses Grow Digitally</h1>
+        <p class="text-lg md:text-xl text-slate-600 max-w-2xl hero-subtitle">DUBALINK was founded to bridge the gap between UAE businesses and practical digital solutions. We understand the local market because we're part of it.</p>
+      </div>
     </div>
   </section>
 
   <section class="section">
-    <div class="container grid-2 items-center stagger-children">
-      <div class="reveal-up">
-        <span class="eyebrow">Who we are</span>
-        <h2 class="font-display font-bold text-3xl md:text-4xl text-slate-900 mb-6">About DUBALINK</h2>
-        <p class="text-slate-600 mb-6">DUBALINK is a UAE-based digital growth and business-solutions company helping businesses build a stronger online presence, manage customer enquiries, and improve everyday business processes.</p>
-        <p class="text-slate-600 mb-6">We believe technology should make business simpler — not more complicated. That's why we focus on understanding the business first, identifying real problems, and implementing practical solutions that grow with your business.</p>
-      </div>
-      <div class="quote-card reveal-scale">
-        <p class="quote text-center">Our Philosophy</p>
-        <div class="ba-flow stagger-children">
-          <div class="ba-step">Understand your business</div>
-          <div class="ba-step">Simplify what's complex</div>
-          <div class="ba-step">Improve processes</div>
-          <div class="ba-step">Grow sustainably</div>
+    <div class="container">
+      <div class="grid-2 items-center stagger-children gap-16">
+        <div>
+          <span class="eyebrow">Our Story</span>
+          <h2 class="font-display font-bold text-3xl md:text-4xl text-slate-900 mb-6">Built for UAE Businesses</h2>
+          <div class="space-y-4 text-slate-600 leading-relaxed">
+            <p>{company.story}</p>
+            <p>We saw too many local businesses struggling with disconnected tools, missed enquiries, and digital solutions that didn't fit the UAE market. So we built DUBALINK — a practical, locally-grounded partner that helps you show up online, manage enquiries, and grow systematically.</p>
+            <p>Today, we work with restaurants, automotive workshops, salons, real estate agencies, trading companies, and professional firms across the UAE. Every solution we deliver is shaped by real UAE business needs.</p>
+          </div>
+        </div>
+        <div class="relative">
+          <div class="aspect-video rounded-2xl bg-gradient-to-br from-navy/10 to-teal/10 border border-slate-100 flex items-center justify-center">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="w-24 h-24 text-navy/30" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+          </div>
+          <div class="absolute -bottom-6 -right-6 w-48 h-48 bg-teal/10 rounded-full blur-3xl" aria-hidden="true"></div>
         </div>
       </div>
     </div>
@@ -33,90 +48,81 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 
   <section class="section-tint section">
     <div class="container">
-      <div class="section-head center text-center mb-12 stagger-children">
-        <span class="eyebrow">Our Mission & Vision</span>
+      <div class="section-head center text-center mb-16 stagger-children">
+        <span class="eyebrow">Our Values</span>
+        <h2 class="font-display font-bold text-3xl md:text-4xl text-slate-900">What Guides Us</h2>
       </div>
-      <div class="grid-2 stagger-children">
-        <div class="mv-card reveal-up">
-          <div class="icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2 3 7l9 5 9-5-9-5z"/><path d="M3 17l9 5 9-5M3 12l9 5 9-5"/></svg>
+      <div class="grid-3 stagger-children">
+        {company.values.map((value, i) => (
+          <div class="why-card reveal-up reveal-delay-{i+1}">
+            <div class="icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-full h-full" aria-hidden="true">
+                {i === 0 && <><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></>}
+                {i === 1 && <><path d="M12 2 2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></>}
+                {i === 2 && <><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></>}
+                {i === 3 && <><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></>}
+                {i === 4 && <><path d="M18 15 12 9 6 15"/><path d="M12 17V5"/></>}
+              </svg>
+            </div>
+            <h3>{value.name}</h3>
+            <p>{value.description}</p>
           </div>
-          <span class="eyebrow">Our Mission</span>
-          <h3 class="font-display font-bold text-xl text-slate-900 mb-4">To help businesses operate more professionally.</h3>
-          <p class="text-slate-600">Connect with customers more effectively and grow through simple, practical digital solutions.</p>
-        </div>
-
-        <div class="mv-card reveal-up">
-          <div class="icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/></svg>
-          </div>
-          <span class="eyebrow">Our Vision</span>
-          <h3 class="font-display font-bold text-xl text-slate-900 mb-4">Trusted Digital Partner for UAE SMEs.</h3>
-          <p class="text-slate-600">Helping businesses move from traditional processes toward smarter, more connected ways of working.</p>
-        </div>
+        ))}
       </div>
     </div>
   </section>
 
   <section class="section">
     <div class="container">
-      <div class="section-head center text-center mb-12 stagger-children">
-        <span class="eyebrow">What We Believe</span>
-        <h2 class="font-display font-bold text-3xl md:text-4xl text-slate-900">Our Values</h2>
+      <div class="section-head center text-center mb-16 stagger-children">
+        <span class="eyebrow">Mission & Vision</span>
+        <h2 class="font-display font-bold text-3xl md:text-4xl text-slate-900">Where We're Headed</h2>
       </div>
-      <div class="grid-3 stagger-children">
-        <div class="value-item reveal-left">
-          <span class="n">01</span>
-          <div>
-            <h3 class="font-display font-bold text-lg text-slate-900 mb-1">Simplicity</h3>
-            <p class="text-slate-600 text-sm">We make complex things easier.</p>
+      <div class="grid-2 stagger-children gap-12">
+        <div class="bg-white rounded-2xl border border-slate-100 overflow-hidden p-8 md:p-12">
+          <div class="icon text-teal mb-6">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-12 h-12" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
           </div>
+          <h3 class="font-display font-bold text-2xl text-slate-900 mb-4">Our Mission</h3>
+          <p class="text-slate-600 leading-relaxed">{company.mission}</p>
         </div>
-
-        <div class="value-item reveal-left">
-          <span class="n">02</span>
-          <div>
-            <h3 class="font-display font-bold text-lg text-slate-900 mb-1">Integrity</h3>
-            <p class="text-slate-600 text-sm">We communicate honestly and don't promise unrealistic results.</p>
+        <div class="bg-white rounded-2xl border border-slate-100 overflow-hidden p-8 md:p-12">
+          <div class="icon text-teal mb-6">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-12 h-12" aria-hidden="true"><path d="M12 2 2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
           </div>
-        </div>
-
-        <div class="value-item reveal-right">
-          <span class="n">03</span>
-          <div>
-            <h3 class="font-display font-bold text-lg text-slate-900 mb-1">Innovation</h3>
-            <p class="text-slate-600 text-sm">We use technology when it genuinely creates value.</p>
-          </div>
-        </div>
-
-        <div class="value-item reveal-right">
-          <span class="n">04</span>
-          <div>
-            <h3 class="font-display font-bold text-lg text-slate-900 mb-1">Reliability</h3>
-            <p class="text-slate-600 text-sm">We take responsibility for the work we deliver.</p>
-          </div>
-        </div>
-
-        <div class="value-item reveal-up">
-          <span class="n">05</span>
-          <div>
-            <h3 class="font-display font-bold text-lg text-slate-900 mb-1">Growth</h3>
-            <p class="text-slate-600 text-sm">We focus on sustainable improvement, not short-term tricks.</p>
-          </div>
+          <h3 class="font-display font-bold text-2xl text-slate-900 mb-4">Our Vision</h3>
+          <p class="text-slate-600 leading-relaxed">{company.vision}</p>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="section-tight">
+  <section class="section-tint section">
     <div class="container">
-      <div class="cta-banner stagger-children">
-        <div class="reveal-up">
-          <h2 class="font-display font-bold text-3xl md:text-4xl text-white mb-3">Want to see how we'd approach your business?</h2>
-          <p class="text-slate-300 mb-6">A short call is usually enough to spot where your growth system is leaking opportunities.</p>
-        </div>
-        <div class="cta-actions reveal-up">
-          <a href="/contact#audit" class="btn btn-primary">Get a Free Business Audit <span class="btn-arrow">→</span></a>
+      <div class="section-head center text-center mb-16 stagger-children">
+        <span class="eyebrow">Engagement Models</span>
+        <h2 class="font-display font-bold text-3xl md:text-4xl text-slate-900">Flexible Ways to Work Together</h2>
+      </div>
+      <div class="grid-3 stagger-children">
+        {company.engagementModels.map((model, i) => (
+          <div class="bg-white rounded-2xl border border-slate-100 overflow-hidden p-6 md:p-8 reveal-up reveal-delay-{i+1}">
+            <h3 class="font-display font-bold text-xl text-slate-900 mb-3">{model.name}</h3>
+            <p class="text-slate-600 mb-4">{model.description}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="text-center stagger-children">
+        <span class="eyebrow">Ready to Start?</span>
+        <h2 class="font-display font-bold text-3xl md:text-4xl text-slate-900 mb-6">Let's Talk About Your Business</h2>
+        <p class="text-slate-600 max-w-2xl mx-auto mb-8">No pressure. Just a conversation about where you are and where you want to go.</p>
+        <div class="flex flex-wrap justify-center gap-4">
+          <a href="/contact#audit" class="btn btn-primary text-lg px-8 py-4">Request Free Audit <span class="btn-arrow">→</span></a>
+          <a href="https://wa.me/971562232910?text=Hi%20DUBALINK%2C%20I%27d%20like%20to%20discuss%20how%20you%20can%20help%20my%20business." class="btn btn-whatsapp text-lg px-8 py-4" target="_blank" rel="noopener">Chat on WhatsApp</a>
         </div>
       </div>
     </div>

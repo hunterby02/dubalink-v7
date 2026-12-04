@@ -1,0 +1,72 @@
+{
+  "name": "DUBALINK",
+  "descriptor": "Digital Growth & Business Solutions",
+  "tagline": "Connect Better. Work Smarter. Grow Stronger.",
+  "website": "https://dubalink.ae",
+  "email": "info@dubalink.ae",
+  "phone": "+971 56 223 2910",
+  "phoneHref": "tel:+971562232910",
+  "whatsappHref": "https://wa.me/971562232910",
+  "address": {
+    "street": "Business Bay",
+    "city": "Dubai",
+    "country": "United Arab Emirates"
+  },
+  "mission": "Understand each client's objectives before recommending a service. Deliver practical digital solutions with clear scope, communication and timelines. Help businesses present their services professionally across relevant digital channels. Support better customer enquiry handling and more organized business processes. Build long-term client relationships through reliable delivery and continuous improvement.",
+  "vision": "Become a trusted digital growth and business-solutions partner for businesses across the UAE.",
+  "purpose": "Make useful digital tools and business-support solutions more accessible to businesses seeking to improve their presentation, reach customers and manage enquiries.",
+  "values": [
+    {
+      "name": "Simplicity",
+      "description": "Make complex things easier"
+    },
+    {
+      "name": "Integrity",
+      "description": "Honest communication, no unrealistic promises"
+    },
+    {
+      "name": "Innovation",
+      "description": "Technology when it creates value"
+    },
+    {
+      "name": "Reliability",
+      "description": "Responsibility for delivered work"
+    },
+    {
+      "name": "Growth",
+      "description": "Sustainable improvement over short-term tricks"
+    }
+  ],
+  "engagementModels": [
+    {
+      "name": "One-time setup",
+      "description": "Initial setup or improvement of selected digital business assets"
+    },
+    {
+      "name": "Project-based",
+      "description": "Defined website, landing page, branding or system project"
+    },
+    {
+      "name": "Monthly retainer",
+      "description": "Recurring content, profile management or agreed digital support"
+    },
+    {
+      "name": "Custom engagement",
+      "description": "A combination of services designed around client requirements"
+    }
+  ],
+  "exclusions": [
+    "No guarantee of sales, leads, revenue, search rankings",
+    "No guarantee of platform verification or account approval",
+    "Third-party costs (domains, hosting, ad spend, software) separate",
+    "Client responsible for accuracy/legality of business claims"
+  ],
+  "targetSegments": [
+    "Restaurants, cafés and hospitality businesses",
+    "Automotive workshops, garages and vehicle-service providers",
+    "Salons, spas and personal-care businesses",
+    "Real estate agencies and property-service businesses",
+    "Trading, maintenance, cleaning and other local service companies",
+    "Professional and other small businesses seeking a stronger digital presence"
+  ]
+}
